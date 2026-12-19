@@ -3,7 +3,7 @@ export const experience = [
   {
     id: "outmarket",
     type: "work",
-    when: "Jul 2026 — Now",
+    when: "Jul 2026 – Now",
     where: "California, US",
     org: "Outmarket AI",
     role: "AI Software Engineering Intern",
@@ -30,7 +30,7 @@ export const experience = [
   {
     id: "uw",
     type: "school",
-    when: "Aug 2025 — May 2027",
+    when: "Aug 2025 – May 2027",
     where: "Madison, WI",
     org: "University of Wisconsin–Madison",
     role: "MS Computer Science · GPA 4.0",
@@ -41,11 +41,11 @@ export const experience = [
   {
     id: "mastercard",
     type: "work",
-    when: "Jul 2022 — May 2025",
+    when: "Jul 2022 – May 2025",
     where: "India",
     org: "Mastercard",
     role: "Software Development Engineer 2",
-    summary: "Owned the full lifecycle of the Customer Risk Management System (CRMS) — design to production support — in high-availability environments.",
+    summary: "Owned the full lifecycle of the Customer Risk Management System (CRMS), from design to production support, in high-availability environments.",
     points: [
       "Led 0→1 development of a modular Angular and TypeScript UI, replacing legacy views with reusable components",
       "Engineered Java/Spring Boot REST APIs and Python schedulers that automate compliance reporting for 200+ partner banks",
@@ -59,7 +59,7 @@ export const experience = [
   {
     id: "veritas",
     type: "work",
-    when: "Jan 2022 — May 2022",
+    when: "Jan 2022 – May 2022",
     where: "India",
     org: "Veritas",
     role: "Software Engineering Intern",
@@ -73,7 +73,7 @@ export const experience = [
   {
     id: "mc-intern",
     type: "work",
-    when: "May 2021 — Jul 2021",
+    when: "May 2021 – Jul 2021",
     where: "India",
     org: "Mastercard",
     role: "Software Development Intern",
@@ -84,7 +84,7 @@ export const experience = [
   {
     id: "cummins",
     type: "school",
-    when: "Aug 2018 — May 2022",
+    when: "Aug 2018 – May 2022",
     where: "Pune, India",
     org: "Cummins College of Engineering for Women",
     role: "B.Tech Information Technology · GPA 3.8",
