@@ -1,18 +1,40 @@
 /* ───────────────────────── tokens ───────────────────────── */
 :root {
-  color-scheme: light dark;
-  --bg:      light-dark(#f7f6f2, #0e0e10);
-  --surface: light-dark(#ffffff, #161618);
-  --sunk:    light-dark(#efede7, #1b1b1e);
-  --ink:     light-dark(#151515, #ecebe8);
-  --muted:   light-dark(#6c6a65, #9b9994);
-  --faint:   light-dark(#a8a59e, #5d5b58);
-  --line:    light-dark(#e4e1d9, #27272b);
-  --accent:  light-dark(#2b3bff, #8c96ff);
-  --on-accent: light-dark(#ffffff, #0e0e10);
-  --warm:    light-dark(#f2592a, #ff8a62);
-  --live:    #1fae5b;
-  --soft: color-mix(in srgb, var(--accent) 10%, transparent);
+  /* One fixed palette, taken from the portrait: a winter sunset over a frozen lake.
+     The site lives "after sunset", so it looks the same in light and dark mode. */
+  color-scheme: dark;
+
+  /* the scene */
+  --sky:      #3b89d6;
+  --sky-deep: #2a6fc0;
+  --snow:     #5991cb;
+  --horizon:  #fee07e;
+  --glow:     #fcf7bb;
+  --ember:    #ff8a5c;
+  --ice:      #a9c4ff;
+
+  /* after dark */
+  --night:    #0d1233;   /* page */
+  --night-2:  #131a45;   /* sunken panels */
+  --night-3:  #1a2257;   /* raised surfaces */
+  --text:     #eef3ff;
+  --mist:     #a8b3d9;   /* secondary text */
+  --dim:      #6e79a8;   /* tertiary text */
+  --rule:     rgba(169, 196, 255, .16);
+
+  /* aliases the components use */
+  --bg: var(--night);
+  --surface: var(--night-3);
+  --sunk: var(--night-2);
+  --ink: var(--text);
+  --muted: var(--mist);
+  --faint: var(--dim);
+  --line: var(--rule);
+  --accent: var(--ice);
+  --on-accent: var(--night);
+  --warm: var(--ember);
+  --live: #6fe0a5;
+  --soft: rgba(169, 196, 255, .12);
 
   --sans: "Familjen Grotesk Variable", "Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --display: "Fraunces Variable", "Fraunces", ui-serif, Georgia, serif;
@@ -21,10 +43,8 @@
 
   --r: 18px;
   --ease: cubic-bezier(.2, .8, .2, 1);
-  --shadow: 0 1px 0 light-dark(#0000000a, #ffffff08), 0 12px 32px -16px light-dark(#1a160f33, #00000099);
+  --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -20px rgba(0, 0, 0, .7);
 }
-:root[data-theme="light"] { color-scheme: light; }
-:root[data-theme="dark"] { color-scheme: dark; }
 
 /* ───────────────────────── reset ───────────────────────── */
 *, *::before, *::after { box-sizing: border-box; min-width: 0; }
@@ -34,7 +54,6 @@ body {
   background: var(--bg);
   color: var(--ink);
   font: 16.5px/1.6 var(--sans);
-  font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
   overflow-x: clip;
 }
@@ -43,10 +62,10 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 a { color: inherit; text-decoration: none; }
 img, svg { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
-::selection { background: var(--accent); color: var(--on-accent); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+::selection { background: var(--horizon); color: var(--night); }
+:focus-visible { outline: 2px solid var(--horizon); outline-offset: 3px; border-radius: 6px; }
 .tnum { font-variant-numeric: tabular-nums; }
-em { font-family: var(--serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+em { font-style: normal; color: var(--horizon); }
 kbd {
   font: 500 12px/1 var(--mono); display: inline-grid; place-items: center;
   min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px;
