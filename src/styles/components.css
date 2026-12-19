@@ -192,24 +192,36 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .card:hover .art .wire { animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -16; } }
 
-/* invoice */
-.art .paper { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
-.art .head { fill: var(--ink); }
-.art .no, .art .li { font: 500 10.5px var(--mono); fill: var(--muted); }
-.art .rule { stroke: var(--line); stroke-width: 1.5; }
-.art .tot { font: 600 12px var(--sans); fill: var(--ink); }
-.art .tot.amt { font-family: var(--mono); fill: var(--accent); }
-.art .py rect, .art .pdf rect { fill: var(--ink); }
-.art .py text, .art .pdf text { font: 600 11px var(--mono); fill: var(--bg); }
-.art .flow { stroke: var(--faint); stroke-width: 2; stroke-dasharray: 3 4; }
-.art .stamp { transform-box: fill-box; transform-origin: center; transform: rotate(-12deg); opacity: .9; }
-.art .stamp rect { fill: none; stroke: var(--warm); stroke-width: 2.5; }
-.art .stamp text { font: 800 13px var(--sans); fill: var(--warm); letter-spacing: .08em; }
-.card:hover .art .row { animation: row 2.4s var(--d) infinite var(--ease); }
-@keyframes row { 0% { opacity: 0; transform: translateX(-6px); } 15%, 100% { opacity: 1; transform: none; } }
-.card:hover .art .stamp { animation: stamp 2.4s infinite var(--ease); }
-@keyframes stamp { 0%, 45% { opacity: 0; transform: rotate(-12deg) scale(1.6); } 60%, 100% { opacity: .9; transform: rotate(-12deg) scale(1); } }
-.card:hover .art .flow { animation: flow .8s linear infinite; }
+/* invoice reconciliation */
+.art .col { font: 600 11px var(--sans); fill: var(--muted); }
+.art .ent rect { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
+.art .ent.bank rect { fill: var(--ink); stroke: var(--ink); }
+.art .ent text { font: 500 9.5px var(--mono); fill: var(--ink); }
+.art .ent.bank text { fill: var(--bg); }
+.art .tie { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 90; }
+.art .score rect { fill: var(--soft); }
+.art .score text { font: 600 9.5px var(--mono); fill: var(--accent); }
+.card:hover .art .tie { animation: tie 2.6s var(--d) infinite var(--ease); }
+.card:hover .art .score { animation: score 2.6s var(--d) infinite var(--ease); }
+@keyframes tie { 0% { stroke-dashoffset: 90; } 35%, 100% { stroke-dashoffset: 0; } }
+@keyframes score { 0%, 30% { opacity: 0; } 45%, 100% { opacity: 1; } }
+
+/* agentic llm with verifier */
+.art .step rect { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
+.art .step text, .art .retry text { font: 600 11px var(--mono); fill: var(--ink); }
+.art .hop, .art .probe { stroke: var(--faint); stroke-width: 1.5; }
+.art .probe { stroke-dasharray: 2 3; }
+.art .mark circle { fill: var(--accent); }
+.art .mark path { fill: none; stroke: var(--on-accent); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.art .step.bad rect { stroke: var(--warm); stroke-dasharray: 4 3; }
+.art .step.bad text { fill: var(--warm); text-decoration: line-through; }
+.art .step.bad .mark circle { fill: var(--warm); }
+.art .retry rect { fill: var(--soft); stroke: var(--accent); stroke-width: 1.5; }
+.art .redo { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.card:hover .art .step { animation: step 2.8s var(--d) infinite var(--ease); }
+.card:hover .art .retry, .card:hover .art .redo { animation: retry 2.8s infinite var(--ease); }
+@keyframes step { 0% { opacity: .25; } 12%, 100% { opacity: 1; } }
+@keyframes retry { 0%, 45% { opacity: 0; } 60%, 100% { opacity: 1; } }
 
 /* ───────────────────────── command menu ───────────────────────── */
 .cmd-scrim {

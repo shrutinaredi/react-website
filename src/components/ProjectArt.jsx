@@ -97,35 +97,60 @@ function Papers() {
   );
 }
 
-function Invoice() {
-  const rows = [["API hours", "1,240.00"], ["Storage", "86.50"], ["Support", "300.00"]];
+function Reconcile() {
+  const inv = ["Acme Corp", "Globex Ltd.", "Initech LLC"];
+  const bank = ["INITECH, L.L.C.", "ACME CORPORATION", "GLOBEX LIMITED"];
+  const match = [[0, 1, "0.94"], [1, 2, "0.91"], [2, 0, "0.88"]];
+  const y = (i) => 52 + i * 34;
   return (
     <>
-      <g className="inv">
-        <rect className="paper" x="88" y="14" width="144" height="150" rx="8" />
-        <rect className="head" x="102" y="28" width="38" height="8" rx="4" />
-        <text x="218" y="36" className="no" textAnchor="end">#0042</text>
-        {rows.map(([a, b], i) => (
-          <g key={a} className="row" style={{ "--d": `${i * 0.18}s` }}>
-            <text x="102" y={66 + i * 20} className="li">{a}</text>
-            <text x="218" y={66 + i * 20} className="li" textAnchor="end">{b}</text>
+      <text x="16" y="30" className="col">invoices</text>
+      <text x="304" y="30" className="col" textAnchor="end">bank statement</text>
+      {match.map(([a, b, sc], k) => (
+        <g key={k} className="pair" style={{ "--d": `${k * 0.25}s` }}>
+          <path className="tie" d={`M132 ${y(a) + 13} C 160 ${y(a) + 13}, 160 ${y(b) + 13}, 188 ${y(b) + 13}`} />
+          <g className="score">
+            <rect x="143" y={(y(a) + y(b)) / 2 + 5} width="34" height="16" rx="8" />
+            <text x="160" y={(y(a) + y(b)) / 2 + 16.5} textAnchor="middle">{sc}</text>
           </g>
-        ))}
-        <line className="rule" x1="102" y1="122" x2="218" y2="122" />
-        <text x="102" y="142" className="tot">Total</text>
-        <text x="218" y="142" className="tot amt" textAnchor="end">$1,626.50</text>
-      </g>
-      <g className="stamp"><rect x="190" y="142" width="62" height="26" rx="5" /><text x="221" y="160" textAnchor="middle">PAID</text></g>
-      <g className="py"><rect x="18" y="74" width="46" height="30" rx="8" /><text x="41" y="94" textAnchor="middle">.py</text></g>
-      <path className="flow" d="M66 89h18" />
-      <path className="flow" d="M236 89h18" />
-      <g className="pdf"><rect x="256" y="74" width="46" height="30" rx="8" /><text x="279" y="94" textAnchor="middle">PDF</text></g>
-      <text x="16" y="174" className="cap">sample data</text>
+        </g>
+      ))}
+      {inv.map((t, i) => (
+        <g key={t} className="ent"><rect x="16" y={y(i)} width="116" height="26" rx="6" /><text x="25" y={y(i) + 17}>{t}</text></g>
+      ))}
+      {bank.map((t, i) => (
+        <g key={t} className="ent bank"><rect x="188" y={y(i)} width="116" height="26" rx="6" /><text x="197" y={y(i) + 17}>{t}</text></g>
+      ))}
+      <text x="16" y="168" className="cap">fuzzy match · weighted Levenshtein</text>
     </>
   );
 }
 
-const ART = { gpu: Gpu, erasure: Erasure, raft: Raft, limiter: Limiter, papers: Papers, invoice: Invoice };
+function Verify() {
+  const steps = [0, 1, 2, 3, 4];
+  const x = (i) => 16 + i * 60;
+  return (
+    <>
+      {steps.slice(0, -1).map((i) => <path key={i} className="hop" d={`M${x(i) + 48} 81h12`} />)}
+      <path className="redo" d="M160 64 C 160 52, 160 52, 160 46" />
+      <g className="retry"><rect x="136" y="14" width="48" height="30" rx="7" /><text x="160" y="33" textAnchor="middle">s3′</text></g>
+      {steps.map((i) => (
+        <g key={i} className={`step${i === 2 ? " bad" : ""}`} style={{ "--d": `${i * 0.22}s` }}>
+          <rect x={x(i)} y="64" width="48" height="34" rx="7" />
+          <text x={x(i) + 24} y="85" textAnchor="middle">s{i + 1}</text>
+          <path className="probe" d={`M${x(i) + 24} 98v16`} />
+          <g className="mark">
+            <circle cx={x(i) + 24} cy="126" r="10" />
+            <path d={i === 2 ? `M${x(i) + 20} 122l8 8m0-8-8 8` : `M${x(i) + 19.5} 126l3 3 6-6.5`} />
+          </g>
+        </g>
+      ))}
+      <text x="16" y="168" className="cap">verifier drops a bad step, model retries</text>
+    </>
+  );
+}
+
+const ART = { gpu: Gpu, erasure: Erasure, raft: Raft, limiter: Limiter, papers: Papers, reconcile: Reconcile, verify: Verify };
 
 export default function ProjectArt({ kind }) {
   const A = ART[kind];

@@ -1,4 +1,4 @@
-// art: which illustration to draw — "gpu" | "erasure" | "raft" | "limiter" | "papers" | "invoice"
+// art: which illustration to draw — "gpu" | "erasure" | "raft" | "limiter" | "papers" | "reconcile" | "verify"
 export const projects = [
   {
     id: "sirius",
@@ -65,7 +65,7 @@ export const projects = [
     id: "invoices",
     title: "Invoice automation",
     kind: "Python",
-    art: "invoice",
+    art: "reconcile",
     summary: "A Python project that automates invoicing.",
     points: [],
     stack: ["Python"],
