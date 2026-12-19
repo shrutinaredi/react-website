@@ -58,69 +58,6 @@
 a:hover > .arw.e, .btn:hover .arw.e { transform: translateX(3px); }
 a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 
-/* ───────────────────────── org chip + hover card ───────────────────────── */
-.org {
-  position: relative; display: inline-flex; align-items: baseline; gap: 6px; white-space: nowrap;
-  font-weight: 550; color: var(--ink); cursor: default;
-  border-bottom: 1px dashed var(--faint);
-}
-.org-mark {
-  align-self: center; width: 18px; height: 18px; border-radius: 5px; display: inline-grid; place-items: center;
-  background: var(--tone); color: #fff; font: 700 11px/1 var(--sans); transform: translateY(1px);
-}
-.org-card {
-  position: absolute; left: 50%; bottom: calc(100% + 10px); z-index: 5; width: 260px;
-  display: grid; gap: 2px; padding: 14px 16px; white-space: normal; text-align: left;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; box-shadow: var(--shadow);
-  font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.45;
-  opacity: 0; pointer-events: none; transform: translate(-50%, 6px) scale(.98);
-  transition: opacity .2s, transform .25s var(--ease);
-}
-.org-card b { color: var(--ink); font-size: 15px; }
-.org-card small { font-size: 13px; margin-top: 4px; }
-.org:hover .org-card, .org:focus-visible .org-card { opacity: 1; transform: translate(-50%, 0) scale(1); }
-@media (max-width: 640px) {
-  .org-card { position: fixed; left: 16px; right: 16px; bottom: 16px; width: auto; transform: translateY(10px); z-index: 30; }
-  .org:hover .org-card, .org:focus-visible .org-card { transform: none; }
-}
-
-/* ───────────────────────── photo ───────────────────────── */
-.photo { position: relative; perspective: 900px; width: min(100%, 360px); justify-self: end; }
-.photo-card {
-  position: relative; aspect-ratio: 4 / 5; border-radius: 26px; overflow: hidden;
-  background: var(--sunk); border: 1px solid var(--line); box-shadow: var(--shadow);
-  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(1.5deg);
-  transition: transform .5s var(--ease);
-  will-change: transform;
-}
-.photo-card:hover { transition: transform .12s linear; }
-.photo-card img { width: 100%; height: 100%; object-fit: cover; }
-.glare {
-  position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .3s;
-  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), #ffffff40, transparent 55%);
-}
-.photo-card:hover .glare { opacity: 1; }
-.photo-ph {
-  position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 10px;
-  background:
-    radial-gradient(120% 70% at 50% 110%, var(--soft), transparent 60%),
-    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--ink) 4%, transparent) 14px 15px),
-    var(--sunk);
-}
-.photo-ph span { font: italic 400 clamp(120px, 16vw, 180px)/.8 var(--serif); color: var(--accent); }
-.photo-ph small { font-size: 13px; color: var(--muted); }
-.photo figcaption { display: flex; align-items: center; gap: 8px; margin-top: 16px; font-size: 14px; color: var(--muted); justify-content: center; }
-.sky { width: 12px; height: 12px; border-radius: 50%; }
-.sky.day { background: #ffb020; box-shadow: 0 0 0 3px #ffb02033; }
-.sky.night { background: transparent; box-shadow: inset -4px -2px 0 0 #9aa7ff; }
-.note {
-  position: absolute; z-index: 2; left: -78px; top: 34px; display: flex; align-items: flex-start; gap: 2px;
-  font: italic 400 22px/1 var(--serif); color: var(--accent); transform: rotate(-8deg); white-space: nowrap;
-}
-.note svg { width: 46px; height: 32px; margin-top: 10px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-@media (hover: none) { .photo-card { transform: rotate(1.5deg); } }
-@media (max-width: 1000px) { .note { left: auto; right: -6px; top: -30px; } .note svg { transform: scaleX(-1); order: -1; } }
-
 /* ───────────────────────── project cards ───────────────────────── */
 .card {
   display: flex; flex-direction: column; overflow: hidden;

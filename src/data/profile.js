@@ -17,13 +17,6 @@ export const links = {
   resume: "", // set to "/resume.pdf" once the file is in /public
 };
 
-// Companies mentioned inline in the intro. Hovering one opens this card.
-export const orgs = {
-  mastercard: { name: "Mastercard", mark: "M", tone: "#eb5b2a", line: "Software Development Engineer 2 · 2022 – 2025", note: "Customer Risk Management System for 200+ partner banks" },
-  uw: { name: "UW–Madison", mark: "W", tone: "#c5050c", line: "MS Computer Science · 4.0 GPA · May 2027", note: "Foundation models, distributed systems, GPU databases" },
-  outmarket: { name: "Outmarket AI", mark: "O", tone: "#2b3bff", line: "AI Software Engineering Intern · Jul 2026 – now", note: "AI revenue opportunity engine, now a key product in sales" },
-};
-
 // The TL;DR, set as a short stanza on Home. Wrap a phrase in *asterisks* to light it up.
 export const tldr = [
   { k: "Now", v: "Building an AI revenue engine at *Outmarket AI*." },
