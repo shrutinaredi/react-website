@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router";
 import { profile, links } from "../data/profile.js";
+import { Arrow } from "./Icon.jsx";
 
 export const pages = [
   { to: "/", label: "Home" },
@@ -59,7 +60,7 @@ export default function Nav({ onMenu }) {
         <button type="button" className="kbd-btn" onClick={onMenu} aria-label="Open command menu">
           {!links.resume && <span>Jump to</span>}<kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
         </button>
-        {links.resume && <a className="resume-btn" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↓</span></a>}
+        {links.resume && <a className="resume-btn" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Arrow /></a>}
       </div>
     </header>
   );

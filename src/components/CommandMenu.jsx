@@ -20,7 +20,7 @@ export default function CommandMenu({ onClose }) {
       } },
       links.github && { group: "Contact", label: "GitHub", hint: "Opens in a new tab", run: open(links.github) },
       links.linkedin && { group: "Contact", label: "LinkedIn", hint: "Opens in a new tab", run: open(links.linkedin) },
-      links.resume && { group: "Contact", label: "Résumé", hint: "PDF", run: open(links.resume) },
+      links.resume && { group: "Contact", label: "Résumé", hint: "Opens in a new tab", run: open(links.resume) },
     ].filter(Boolean);
     const s = q.trim().toLowerCase();
     return s ? all.filter((x) => (x.label + " " + x.group).toLowerCase().includes(s)) : all;
