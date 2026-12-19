@@ -12,15 +12,16 @@
   --glow:     #fcf7bb;
   --ember:    #ff8a5c;
   --ice:      #a9c4ff;
+  --berry:    #f2a7cf;   /* the coat in the portrait: links, highlights, where you are */
 
   /* after dark */
-  --night:    #0d1233;   /* page */
+  --night:    #0a0d26;   /* page, at midnight */
   --night-2:  #131a45;   /* sunken panels */
   --night-3:  #1a2257;   /* raised surfaces */
   --text:     #eef3ff;
-  --mist:     #a8b3d9;   /* secondary text */
-  --dim:      #6e79a8;   /* tertiary text */
-  --rule:     rgba(169, 196, 255, .16);
+  --mist:     #c3cdee;   /* secondary text */
+  --dim:      #a9b4dc;   /* tertiary text, still 4.5:1 on every sky */
+  --rule:     rgba(195, 205, 238, .2);
 
   /* aliases the components use */
   --bg: var(--night);
