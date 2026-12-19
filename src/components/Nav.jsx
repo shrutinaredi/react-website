@@ -48,7 +48,7 @@ export default function Nav({ onMenu }) {
 
       <nav className="links" ref={track} onMouseLeave={() => setHover(null)} aria-label="Main">
         {pages.map((p) => (
-          <NavLink key={p.to} to={p.to} end onMouseEnter={(e) => setHover(e.currentTarget)}>
+          <NavLink key={p.to} to={p.to} end={p.to === "/"} onMouseEnter={(e) => setHover(e.currentTarget)}>
             {p.label}
           </NavLink>
         ))}
