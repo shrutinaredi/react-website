@@ -8,6 +8,7 @@ import Projects from "./pages/Projects.jsx";
 import Project from "./pages/Project.jsx";
 import Experience from "./pages/Experience.jsx";
 import Stack from "./pages/Stack.jsx";
+import About from "./pages/About.jsx";
 import NotFound from "./pages/NotFound.jsx";
 
 // Add a page: create it in src/pages, add a <Route> here and a link in components/Nav.jsx.
@@ -35,6 +36,7 @@ export default function App() {
           <Route path="/projects/:id" element={<Project />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/stack" element={<Stack />} />
+          <Route path="/about" element={<About />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
