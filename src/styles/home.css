@@ -94,3 +94,49 @@
   .dusk-sky { position: absolute; z-index: 1; top: calc(var(--nav-h) + 16px); right: 0; max-width: none; }
   .dusk-snow { position: relative; right: auto; top: auto; max-width: none; padding-block: 8px 40px; background: linear-gradient(180deg, #3e6fa8, var(--dusk-end)); }
 }
+
+/* ───────────────────────── after dark ───────────────────────── */
+/* The TL;DR, set like a short poem: one line per thought, the key in the margin. */
+.stanza {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 20px clamp(24px, 5vw, 72px);
+  padding-top: clamp(24px, 4vw, 48px);
+}
+.stanza-label {
+  align-self: start; padding-top: 14px; font: 500 14px/1 var(--sans); letter-spacing: .08em; color: var(--horizon);
+}
+.stanza-label::after {
+  content: ""; display: block; width: 48px; height: 2px; margin-top: 14px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--horizon), var(--ember));
+  box-shadow: 0 0 12px rgba(254, 224, 126, .45);
+}
+.stanza-lines { display: grid; gap: clamp(10px, 1.4vw, 18px); }
+.stanza-lines li { display: grid; grid-template-columns: 92px minmax(0, 1fr); align-items: baseline; gap: 18px; }
+.stanza-k { font-size: 13.5px; color: var(--dim); text-align: right; letter-spacing: .01em; }
+.stanza-v {
+  font: 360 clamp(22px, 2.5vw, 32px)/1.32 var(--display);
+  font-variation-settings: "SOFT" 60, "opsz" 72; letter-spacing: -0.012em; color: var(--text);
+  text-wrap: pretty;
+}
+.stanza-v em { color: var(--glow); }
+
+/* Three numbers, each hanging from a short horizon tick. */
+.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: clamp(72px, 10vw, 128px); }
+.figures div { position: relative; display: grid; gap: 12px; align-content: start; padding-top: 24px; border-top: 1px solid var(--rule); }
+.figures div::before {
+  content: ""; position: absolute; top: -1px; left: 0; width: 28px; height: 2px;
+  background: var(--ember); box-shadow: 0 0 10px rgba(255, 138, 92, .6);
+}
+.figures b {
+  font: 300 clamp(44px, 5.2vw, 68px)/1 var(--display); font-variation-settings: "SOFT" 100, "opsz" 144;
+  letter-spacing: -0.03em; color: var(--glow); font-variant-numeric: lining-nums;
+}
+.figures span { color: var(--mist); font-size: 15.5px; line-height: 1.5; max-width: 30ch; }
+
+@media (max-width: 760px) {
+  .stanza { grid-template-columns: minmax(0, 1fr); }
+  .stanza-label { padding-top: 0; }
+  .stanza-lines { gap: 18px; }
+  .stanza-lines li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .stanza-k { text-align: left; }
+  .figures { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+}

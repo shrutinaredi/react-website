@@ -24,13 +24,14 @@ export const orgs = {
   outmarket: { name: "Outmarket AI", mark: "O", tone: "#2b3bff", line: "AI Software Engineering Intern · Jul 2026 – now", note: "AI revenue opportunity engine, now a key product in sales" },
 };
 
+// The TL;DR, set as a short stanza on Home. Wrap a phrase in *asterisks* to light it up.
 export const tldr = [
-  { k: "Now", v: "Building an AI-powered revenue opportunity engine at Outmarket AI" },
-  { k: "Before", v: "3 years as a Software Development Engineer 2 at Mastercard" },
-  { k: "Studying", v: "MS Computer Science at UW–Madison, 4.0 GPA, graduating May 2027" },
-  { k: "Drawn to", v: "LLM agents, data infrastructure, GPU databases, distributed systems" },
-  { k: "Also", v: "Mentored 8 interns, taught React as a CS571 TA" },
-];
+  { k: "Now", v: "Building an AI revenue engine at *Outmarket AI*." },
+  { k: "Before", v: "3 years at *Mastercard*, on risk systems for 200+ banks." },
+  { k: "Studying", v: "MS in Computer Science at *UW–Madison*, graduating May 2027." },
+  { k: "Drawn to", v: "I keep coming back to *agents*, data infrastructure and GPU databases." },
+  { k: "Also", v: "I like teaching: I’ve mentored 8 interns and TA’d React in *CS571*." },
+]
 
 export const numbers = [
   { n: "$4M+", l: "Annual revenue surfaced for client brokerages at Outmarket AI" },

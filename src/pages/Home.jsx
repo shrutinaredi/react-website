@@ -8,6 +8,9 @@ import ProjectCard from "../components/ProjectCard.jsx";
 import Icon, { Arrow } from "../components/Icon.jsx";
 import { SecHead } from "./shared.jsx";
 
+// "a *b* c" → a <em>b</em> c
+const lit = (s) => s.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+
 export default function Home() {
   const core = stack.filter((s) => s.name !== "React Native");
   const recent = experience.filter((x) => x.type === "work" || x.id === "uw").slice(0, 4);
@@ -16,19 +19,19 @@ export default function Home() {
     <>
       <DuskHero />
 
-      <section className="wrap split rise" style={{ "--i": 4 }}>
-        <div className="split-side">
-          <h2>TL;DR</h2>
-          <p>The thirty-second version.</p>
-        </div>
-        <dl className="tldr">
-          {tldr.map((r) => (
-            <div key={r.k}><dt>{r.k}</dt><dd>{r.v}</dd></div>
+      <section className="wrap stanza" aria-labelledby="tldr">
+        <h2 id="tldr" className="stanza-label">TL;DR</h2>
+        <ol className="stanza-lines">
+          {tldr.map((r, i) => (
+            <li key={r.k} style={{ "--i": i }}>
+              <span className="stanza-k">{r.k}</span>
+              <span className="stanza-v">{lit(r.v)}</span>
+            </li>
           ))}
-        </dl>
+        </ol>
       </section>
 
-      <section className="wrap nums">
+      <section className="wrap figures" aria-label="In numbers">
         {numbers.map((n) => (
           <div key={n.n}><b>{n.n}</b><span>{n.l}</span></div>
         ))}
