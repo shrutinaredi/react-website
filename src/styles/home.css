@@ -1,0 +1,63 @@
+/* ───────────────────────── dusk hero ─────────────────────────
+   Desktop: painted sky on the left, photo on the right at its natural 9:16 ratio,
+   so the hero's height is the photo's height and the horizon lines up exactly. */
+.dusk {
+  --pw: clamp(340px, 36vw, 540px);       /* photo width */
+  --hz: 45.3%;                           /* horizon, as a share of the height */
+  position: relative; isolation: isolate; overflow: hidden;
+  height: calc(var(--pw) * 16 / 9);
+  margin-top: calc(-1 * var(--nav-h));
+  color: #fff;
+  background: linear-gradient(180deg,
+    #1f5fb3 0%, #3279cb 22%, #5e9fdc 32%, #a9d3e6 37%, #f4f0c4 40.5%,
+    #fee07e 42.8%, #f2b989 44.2%, #8d93a6 44.9%, #3e5677 45.4%,
+    #3e6fa8 46.6%, #3a6aa4 70%, #33609a 100%);
+}
+.dusk-photo { position: absolute; z-index: -1; top: 0; right: 0; bottom: 0; width: var(--pw); margin: 0; }
+.dusk-photo img {
+  width: 100%; height: 100%; object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
+}
+/* the horizon, carried across the painted sky */
+.dusk-line {
+  position: absolute; z-index: -1; left: 0; right: calc(var(--pw) * .7); top: var(--hz); height: 2px; margin-top: -1px;
+  background: linear-gradient(90deg, rgba(255, 236, 170, .0), rgba(255, 236, 170, .9) 30%, rgba(255, 246, 210, 1));
+  box-shadow: 0 0 18px 2px rgba(255, 214, 120, .55);
+}
+
+.dusk-sky, .dusk-snow {
+  position: absolute; left: 0; right: calc(var(--pw) * .55);
+  padding-left: max(20px, 4vw); padding-right: 24px;
+  max-width: calc(1120px * .72);
+}
+.dusk-sky { top: calc(var(--nav-h) + clamp(24px, 6%, 72px)); }
+.dusk-snow { top: calc(var(--hz) + clamp(28px, 4.5%, 52px)); }
+
+.dusk-meta { font-size: 15px; color: rgba(255, 255, 255, .82); letter-spacing: .01em; }
+.dusk-name {
+  margin-top: 14px;
+  font: 420 clamp(60px, 9.2vw, 136px)/.9 var(--display);
+  font-variation-settings: "SOFT" 100, "WONK" 0;
+  letter-spacing: -0.035em;
+  text-shadow: 0 2px 24px rgba(15, 40, 90, .25);
+}
+.dusk-name span { display: inline-block; }
+.dusk-lede { max-width: 34ch; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; color: #fff; }
+.dusk-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
+.dusk-status { margin-top: 22px; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
+
+.btn.glow { background: var(--glow); color: var(--night); border-color: var(--glow); box-shadow: 0 10px 30px -12px rgba(255, 220, 140, .8); }
+.btn.line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); box-shadow: none; }
+.btn.line:hover { border-color: #fff; }
+
+/* Phones and narrow panes: photo on top (cropped below her face), copy on the snow beneath. */
+@media (max-width: 860px) {
+  .dusk { height: auto; background: none; }
+  .dusk-photo { position: relative; z-index: 0; width: 100%; aspect-ratio: 9 / 13; }
+  .dusk-photo img { object-position: top; -webkit-mask-image: none; mask-image: none; }
+  .dusk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 60, 130, .45), transparent 32%, transparent 70%, #3e6fa8 100%); }
+  .dusk-line { display: none; }
+  .dusk-sky { position: absolute; z-index: 1; top: calc(var(--nav-h) + 16px); right: 0; max-width: none; }
+  .dusk-snow { position: relative; right: auto; top: auto; max-width: none; padding-block: 8px 40px; background: #3e6fa8; }
+}

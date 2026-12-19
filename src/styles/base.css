@@ -41,6 +41,7 @@
   --serif: var(--display);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  --nav-h: 72px;
   --r: 18px;
   --ease: cubic-bezier(.2, .8, .2, 1);
   --shadow: 0 1px 0 rgba(255, 255, 255, .04) inset, 0 18px 40px -20px rgba(0, 0, 0, .7);

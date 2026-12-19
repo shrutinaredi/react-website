@@ -6,6 +6,7 @@ import "@fontsource-variable/familjen-grotesk";
 import "./styles/base.css";
 import "./styles/components.css";
 import "./styles/pages.css";
+import "./styles/home.css";
 import App from "./App.jsx";
 
 // Hash routing only for the single-file preview build; Vercel uses clean URLs.
