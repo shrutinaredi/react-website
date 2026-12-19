@@ -196,14 +196,14 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .art .col { font: 600 11px var(--sans); fill: var(--muted); }
 .art .ent rect { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
 .art .ent.bank rect { fill: var(--ink); stroke: var(--ink); }
-.art .ent text { font: 500 9.5px var(--mono); fill: var(--ink); }
+.art .ent text { font: 500 9px var(--mono); fill: var(--ink); }
 .art .ent.bank text { fill: var(--bg); }
-.art .tie { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 90; }
+.art .tie { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 110; }
 .art .score rect { fill: var(--soft); }
-.art .score text { font: 600 9.5px var(--mono); fill: var(--accent); }
+.art .score text { font: 600 9px var(--mono); fill: var(--accent); }
 .card:hover .art .tie { animation: tie 2.6s var(--d) infinite var(--ease); }
 .card:hover .art .score { animation: score 2.6s var(--d) infinite var(--ease); }
-@keyframes tie { 0% { stroke-dashoffset: 90; } 35%, 100% { stroke-dashoffset: 0; } }
+@keyframes tie { 0% { stroke-dashoffset: 110; } 35%, 100% { stroke-dashoffset: 0; } }
 @keyframes score { 0%, 30% { opacity: 0; } 45%, 100% { opacity: 1; } }
 
 /* agentic llm with verifier */

@@ -108,18 +108,18 @@ function Reconcile() {
       <text x="304" y="30" className="col" textAnchor="end">bank statement</text>
       {match.map(([a, b, sc], k) => (
         <g key={k} className="pair" style={{ "--d": `${k * 0.25}s` }}>
-          <path className="tie" d={`M132 ${y(a) + 13} C 160 ${y(a) + 13}, 160 ${y(b) + 13}, 188 ${y(b) + 13}`} />
+          <path className="tie" d={`M152 ${y(a) + 13} C 180 ${y(a) + 13}, 176 ${y(b) + 13}, 204 ${y(b) + 13}`} />
           <g className="score">
-            <rect x="143" y={(y(a) + y(b)) / 2 + 5} width="34" height="16" rx="8" />
-            <text x="160" y={(y(a) + y(b)) / 2 + 16.5} textAnchor="middle">{sc}</text>
+            <rect x="119" y={y(a) + 5} width="31" height="16" rx="8" />
+            <text x="134.5" y={y(a) + 16.5} textAnchor="middle">{sc}</text>
           </g>
         </g>
       ))}
       {inv.map((t, i) => (
-        <g key={t} className="ent"><rect x="16" y={y(i)} width="116" height="26" rx="6" /><text x="25" y={y(i) + 17}>{t}</text></g>
+        <g key={t} className="ent"><rect x="16" y={y(i)} width="100" height="26" rx="6" /><text x="24" y={y(i) + 17}>{t}</text></g>
       ))}
       {bank.map((t, i) => (
-        <g key={t} className="ent bank"><rect x="188" y={y(i)} width="116" height="26" rx="6" /><text x="197" y={y(i) + 17}>{t}</text></g>
+        <g key={t} className="ent bank"><rect x="204" y={y(i)} width="100" height="26" rx="6" /><text x="211" y={y(i) + 17}>{t}</text></g>
       ))}
       <text x="16" y="168" className="cap">fuzzy match · weighted Levenshtein</text>
     </>
