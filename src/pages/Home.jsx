@@ -1,10 +1,11 @@
+import { useState } from "react";
 import { Link } from "react-router";
 import { links, tldr, numbers } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import { experience } from "../data/experience.js";
 import { stack } from "../data/stack.js";
 import DuskHero from "../components/DuskHero.jsx";
-import ProjectCard from "../components/ProjectCard.jsx";
+import ProjectArt from "../components/ProjectArt.jsx";
 import Icon, { Arrow } from "../components/Icon.jsx";
 import { SecHead } from "./shared.jsx";
 
@@ -12,6 +13,8 @@ import { SecHead } from "./shared.jsx";
 const lit = (s) => s.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
 
 export default function Home() {
+  const [active, setActive] = useState(0);
+  const work = projects.slice(0, 4);
   const core = stack.filter((s) => s.name !== "React Native");
   const recent = experience.filter((x) => x.type === "work" || x.id === "uw").slice(0, 4);
 
@@ -38,9 +41,29 @@ export default function Home() {
       </section>
 
       <section className="wrap block">
-        <SecHead title="Selected projects" to="/projects" cta="All projects" />
-        <div className="grid3">
-          {projects.slice(0, 3).map((p) => <ProjectCard key={p.id} p={p} />)}
+        <SecHead title="Selected work" to="/projects" cta="All projects" />
+        <div className="selected">
+          <ol className="work-list">
+            {work.map((p, i) => (
+              <li key={p.id}>
+                <Link
+                  to="/projects"
+                  className={i === active ? "on" : undefined}
+                  onMouseEnter={() => setActive(i)}
+                  onFocus={() => setActive(i)}
+                >
+                  <span className="work-n tnum">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="work-t"><b>{p.title}</b><span>{p.kind}</span></span>
+                  {p.metric && <span className="work-m">{p.metric}</span>}
+                </Link>
+              </li>
+            ))}
+          </ol>
+          <aside className="work-peek play" aria-hidden="true">
+            <div className="work-art" key={work[active].id}><ProjectArt kind={work[active].art} /></div>
+            <p>{work[active].summary}</p>
+            {work[active].metric && <p className="work-peek-m"><b>{work[active].metric}</b> {work[active].metricLabel}</p>}
+          </aside>
         </div>
       </section>
 

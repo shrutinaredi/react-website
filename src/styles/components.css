@@ -149,14 +149,14 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 /* gpu */
 .art .cell { fill: var(--accent); opacity: .13; }
 .art .cell.lit { opacity: 1; }
-.card:hover .art .cell { animation: cell 1.6s var(--d) infinite ease-in-out; }
+:is(.card:hover, .play) .art .cell { animation: cell 1.6s var(--d) infinite ease-in-out; }
 @keyframes cell { 0%, 100% { opacity: .13; } 50% { opacity: 1; } }
 
 /* erasure coding */
 .art .blk rect { fill: var(--ink); }
 .art .blk line { stroke: var(--bg); stroke-width: 2.5; stroke-linecap: round; opacity: .5; }
 .art .blk.parity rect { fill: var(--accent); }
-.card:hover .art .blk.fail { animation: fail 2.6s var(--d) infinite; }
+:is(.card:hover, .play) .art .blk.fail { animation: fail 2.6s var(--d) infinite; }
 @keyframes fail { 30%, 65% { opacity: .12; } }
 .art .brace { fill: none; stroke: var(--faint); stroke-width: 1.5; }
 
@@ -167,10 +167,10 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .art .node.lead circle { fill: var(--accent); stroke: var(--accent); }
 .art .node.lead text { fill: var(--on-accent); }
 .art .beat { fill: var(--accent); offset-distance: 0%; opacity: 0; }
-.card:hover .art .beat { animation: beat 1.4s var(--d) infinite var(--ease); }
+:is(.card:hover, .play) .art .beat { animation: beat 1.4s var(--d) infinite var(--ease); }
 @keyframes beat { 10% { opacity: 1; } 80% { opacity: 1; offset-distance: 100%; } 100% { opacity: 0; offset-distance: 100%; } }
 .art .ripple { fill: none; stroke: var(--accent); stroke-width: 2; opacity: 0; transform-box: fill-box; transform-origin: center; }
-.card:hover .art .ripple { animation: ripple 1.4s infinite ease-out; }
+:is(.card:hover, .play) .art .ripple { animation: ripple 1.4s infinite ease-out; }
 @keyframes ripple { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(2); } }
 
 /* rate limiter */
@@ -182,20 +182,20 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .art .reject-still circle { fill: var(--warm); }
 .art .reject-still path { stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .art .req { fill: var(--accent); opacity: 0; }
-.card:hover .art .req { animation: pass 2.8s var(--d) infinite linear; }
-.card:hover .art .req.drop { animation-name: drop; }
+:is(.card:hover, .play) .art .req { animation: pass 2.8s var(--d) infinite linear; }
+:is(.card:hover, .play) .art .req.drop { animation-name: drop; }
 @keyframes pass { 0% { opacity: 0; transform: translateX(0); } 8% { opacity: 1; } 92% { opacity: 1; } 100% { opacity: 0; transform: translateX(280px); } }
 @keyframes drop { 0% { opacity: 0; transform: translate(0, 0); fill: var(--accent); } 8% { opacity: 1; } 55% { transform: translate(150px, 0); fill: var(--accent); } 60% { fill: var(--warm); } 85% { opacity: 1; transform: translate(148px, 30px); fill: var(--warm); } 100% { opacity: 0; transform: translate(148px, 34px); fill: var(--warm); } }
-.card:hover .art-limiter .req-still, .card:hover .art-limiter .reject-still { opacity: 0; }
+:is(.card:hover, .play) .art-limiter .req-still, .card:hover .art-limiter .reject-still { opacity: 0; }
 
 /* papers */
 .art .doc { transform-box: view-box; transform-origin: 160px 150px; transform: rotate(var(--r)); }
 .art .doc rect { fill: var(--surface); stroke: var(--faint); stroke-width: 1.5; }
 .art .doc line { stroke: var(--line); stroke-width: 3; stroke-linecap: round; }
-.card:hover .art .doc { transform: rotate(calc(var(--r) * 1.8)) translateX(calc(var(--k) * 10px)); }
+:is(.card:hover, .play) .art .doc { transform: rotate(calc(var(--r) * 1.8)) translateX(calc(var(--k) * 10px)); }
 .art .agent circle { fill: var(--accent); }
 .art .wire { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 5; opacity: .6; }
-.card:hover .art .wire { animation: flow 1s linear infinite; }
+:is(.card:hover, .play) .art .wire { animation: flow 1s linear infinite; }
 @keyframes flow { to { stroke-dashoffset: -16; } }
 
 /* invoice reconciliation */
@@ -207,8 +207,8 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .art .tie { fill: none; stroke: var(--accent); stroke-width: 2; stroke-dasharray: 110; }
 .art .score rect { fill: var(--soft); }
 .art .score text { font: 600 9px var(--mono); fill: var(--accent); }
-.card:hover .art .tie { animation: tie 2.6s var(--d) infinite var(--ease); }
-.card:hover .art .score { animation: score 2.6s var(--d) infinite var(--ease); }
+:is(.card:hover, .play) .art .tie { animation: tie 2.6s var(--d) infinite var(--ease); }
+:is(.card:hover, .play) .art .score { animation: score 2.6s var(--d) infinite var(--ease); }
 @keyframes tie { 0% { stroke-dashoffset: 110; } 35%, 100% { stroke-dashoffset: 0; } }
 @keyframes score { 0%, 30% { opacity: 0; } 45%, 100% { opacity: 1; } }
 
@@ -224,8 +224,8 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .art .step.bad .mark circle { fill: var(--warm); }
 .art .retry rect { fill: var(--soft); stroke: var(--accent); stroke-width: 1.5; }
 .art .redo { fill: none; stroke: var(--accent); stroke-width: 1.5; stroke-dasharray: 3 3; }
-.card:hover .art .step { animation: step 2.8s var(--d) infinite var(--ease); }
-.card:hover .art .retry, .card:hover .art .redo { animation: retry 2.8s infinite var(--ease); }
+:is(.card:hover, .play) .art .step { animation: step 2.8s var(--d) infinite var(--ease); }
+:is(.card:hover, .play) .art .retry, .card:hover .art .redo { animation: retry 2.8s infinite var(--ease); }
 @keyframes step { 0% { opacity: .25; } 12%, 100% { opacity: 1; } }
 @keyframes retry { 0%, 45% { opacity: 0; } 60%, 100% { opacity: 1; } }
 
