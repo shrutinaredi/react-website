@@ -3,10 +3,10 @@ import { Link } from "react-router";
 import { links, tldr, numbers } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import { experience } from "../data/experience.js";
-import { stack } from "../data/stack.js";
+import { stack, groups } from "../data/stack.js";
 import DuskHero from "../components/DuskHero.jsx";
 import ProjectArt from "../components/ProjectArt.jsx";
-import Icon, { Arrow } from "../components/Icon.jsx";
+import { Arrow } from "../components/Icon.jsx";
 import { SecHead } from "./shared.jsx";
 
 // "a *b* c" → a <em>b</em> c
@@ -15,7 +15,6 @@ const lit = (s) => s.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em
 export default function Home() {
   const [active, setActive] = useState(0);
   const work = projects.slice(0, 4);
-  const core = stack.filter((s) => s.name !== "React Native");
   const recent = experience.filter((x) => x.type === "work" || x.id === "uw").slice(0, 4);
 
   return (
@@ -69,13 +68,13 @@ export default function Home() {
 
       <section className="wrap block">
         <SecHead title="Experience" to="/experience" cta="Full timeline" />
-        <ol className="xp-mini">
+        <ol className="road">
           {recent.map((x) => (
             <li key={x.id}>
               <Link to="/experience">
-                <span className="when tnum">{x.when}</span>
-                <span className="what"><b>{x.org}</b><span>{x.role}</span></span>
-                {x.now && <span className="now-tag">Now</span>}
+                <span className="road-when tnum">{x.when}</span>
+                <span className="road-org">{x.org}{x.now && <i>now</i>}</span>
+                <span className="road-role">{x.role}</span>
                 <Arrow dir="e" />
               </Link>
             </li>
@@ -83,28 +82,32 @@ export default function Home() {
         </ol>
       </section>
 
-      <section className="block strip">
-        <div className="wrap"><SecHead title="Stack" to="/stack" cta="What I use and where" /></div>
-        <div className="marquee" aria-label="Technologies I work with">
-          <div className="marquee-track">
-            {[0, 1].map((dup) => (
-              <ul key={dup} aria-hidden={dup === 1}>
-                {core.map((s) => (
-                  <li key={s.name}><Icon icon={s.icon} label={s.name} size={20} />{s.name}</li>
+      <section className="wrap block">
+        <SecHead title="Stack" to="/stack" cta="What I use and where" />
+        <div className="kit">
+          {groups.map((g) => (
+            <div key={g}>
+              <h3>{g}</h3>
+              <p>
+                {stack.filter((s) => s.group === g).map((s, i) => (
+                  <span key={s.name} className={s.level}>{i > 0 && <span className="kit-sep" aria-hidden="true"> · </span>}{s.name}</span>
                 ))}
-              </ul>
-            ))}
-          </div>
+              </p>
+            </div>
+          ))}
         </div>
+        <p className="kit-key"><span className="core">Bright</span> is what I use every day.</p>
       </section>
 
-      <section className="wrap block">
-        <div className="hello">
-          <h2>Building something that has to <em>hold up</em>? Let's talk.</h2>
-          <div className="hello-actions">
-            {links.email && <a className="btn invert" href={`mailto:${links.email}`}>{links.email}</a>}
-            {links.linkedin && <a className="btn ghost" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>}
-            {links.resume && <a className="btn ghost" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Arrow /></a>}
+      <section className="night">
+        <div className="wrap">
+          <h2>Building something<br /> that has to <em>hold up</em>?</h2>
+          <p>I’m looking for full-time software engineering roles from 2027. My inbox is open.</p>
+          <div className="night-cta">
+            {links.email && <a className="btn glow" href={`mailto:${links.email}`}>{links.email}</a>}
+            {links.linkedin && <a className="btn line" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>}
+            {links.github && <a className="btn line" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}
+            {links.resume && <a className="btn line" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Arrow /></a>}
           </div>
         </div>
       </section>
