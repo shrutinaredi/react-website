@@ -180,7 +180,6 @@
 .kit .core { color: var(--text); }
 .kit .solid { color: var(--dim); }
 .kit-sep { color: var(--dim); }
-.kit-key { margin-top: 36px; font-size: 14px; color: var(--dim); }
 
 /* Contact: midnight, with the stars out. */
 .night {

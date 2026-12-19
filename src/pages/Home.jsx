@@ -90,7 +90,6 @@ export default function Home() {
             </div>
           ))}
         </div>
-        <p className="kit-key"><span className="core">Bright</span> is what I use every day.</p>
       </section>
 
       <section className="night">
