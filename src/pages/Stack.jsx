@@ -12,9 +12,8 @@ export default function Stack() {
   return (
     <>
       <PageHead
-        title="Tools I"
-        accent="reach for"
-        lede="Sorted by how much real work I've shipped with them. Each one says where I used it."
+        title="Tools I reach for"
+        lede="Sorted by how much real work I’ve shipped with them. Each one says where I used it."
       />
       <section className="wrap">
         <div className="filters rise" style={{ "--i": 1 }} role="group" aria-label="Filter by area">

@@ -25,8 +25,7 @@ export default function Experience() {
   return (
     <>
       <PageHead
-        title="Where I've"
-        accent="been"
+        title="Where I’ve been"
         lede="Three years building risk software at Mastercard, back to school at UW–Madison, and now an AI revenue engine at Outmarket AI."
       />
       <section className="wrap">

@@ -11,11 +11,11 @@ export function SecHead({ title, to, cta, note }) {
   );
 }
 
-// Page title block. `accent` is set in the italic serif.
-export function PageHead({ title, accent, after = "", lede }) {
+// Page title block: the title in the display face, a lede, and a short horizon line under both.
+export function PageHead({ title, lede }) {
   return (
     <header className="page-head wrap rise">
-      <h1>{title} <em>{accent}</em>{after}</h1>
+      <h1>{title}</h1>
       {lede && <p>{lede}</p>}
     </header>
   );

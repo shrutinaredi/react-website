@@ -6,8 +6,7 @@ export default function Projects() {
   return (
     <>
       <PageHead
-        title="Things I've"
-        accent="built"
+        title="Things I’ve built"
         lede="From LLM agents that check their own reasoning to GPU joins and storage that survives failing nodes. Hover a card to see it run."
       />
       <section className="wrap grid2">
