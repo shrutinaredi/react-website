@@ -41,6 +41,7 @@
   --serif: var(--display);
   --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
+  --dusk-end: #2b4f86;   /* where the hero's snow hands over to the evening sky */
   --nav-h: 72px;
   --r: 18px;
   --ease: cubic-bezier(.2, .8, .2, 1);
@@ -77,6 +78,14 @@ kbd {
 
 /* page entrance */
 .page { min-height: 70vh; padding-bottom: 40px; overflow-x: clip; }
+/* Every page but Home is set in the same evening, top to bottom. */
+.page.sky { background: linear-gradient(180deg, #1a2c66 0, #1d2459 40%, #141a48 75%, var(--night)); }
+/* A faint film grain over the dark sky, so it reads as a photograph rather than a flat fill. */
+.grain { position: relative; isolation: isolate; }
+.grain::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: url(/grain.png); opacity: .5; mix-blend-mode: overlay;
+}
 .rise { animation: rise .7s var(--ease) both; animation-delay: calc(var(--i, 0) * 70ms); }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
 

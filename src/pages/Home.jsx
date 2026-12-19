@@ -21,6 +21,8 @@ export default function Home() {
     <>
       <DuskHero />
 
+      <div className="evening grain">
+
       <section className="wrap stanza" aria-labelledby="tldr">
         <h2 id="tldr" className="stanza-label">TL;DR</h2>
         <ol className="stanza-lines">
@@ -111,6 +113,7 @@ export default function Home() {
           </div>
         </div>
       </section>
+      </div>
     </>
   );
 }

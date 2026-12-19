@@ -26,37 +26,16 @@
   box-shadow: 0 0 18px 2px rgba(255, 214, 120, .55);
 }
 
-/* the snow darkens toward the bottom edge, handing over to .nightfall */
+/* the snow darkens toward the bottom edge, handing over to .evening */
 .dusk::after {
   content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 22%;
   background: linear-gradient(180deg, rgba(43, 79, 134, 0), var(--dusk-end));
 }
-.dusk-wrap { --dim: 0; --dusk-end: #2b4f86; position: relative; }
-.dusk-dim { position: absolute; z-index: 0; inset: 0; background: var(--night); opacity: calc(var(--dim) * .7); pointer-events: none; }
-
-/* Below the hero the sky keeps going down into night, and stars come out as it darkens. */
-.nightfall {
-  position: relative; height: clamp(120px, 18vw, 240px);
-  background: linear-gradient(180deg, var(--dusk-end), #1b2c62 45%, var(--night));
-}
-.nightfall::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: calc(var(--dim) * .7); }
-.nightfall::before {
-  content: ""; position: absolute; z-index: 1; inset: 0;
-  background:
-    radial-gradient(1.92px 1.92px at 8% 70%, #fff 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 19% 38%, #fff 50%, transparent 51%),
-    radial-gradient(2.24px 2.24px at 33% 82%, #fff 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 47% 55%, #fff 50%, transparent 51%),
-    radial-gradient(1.92px 1.92px at 61% 88%, #fff 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 72% 46%, #fff 50%, transparent 51%),
-    radial-gradient(2.56px 2.56px at 86% 76%, var(--glow) 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 94% 30%, #fff 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 26% 64%, #fff 50%, transparent 51%),
-    radial-gradient(2px 2px at 54% 74%, var(--ice) 50%, transparent 51%),
-    radial-gradient(1.6px 1.6px at 79% 92%, #fff 50%, transparent 51%);
-  -webkit-mask-image: linear-gradient(180deg, transparent, #000 80%);
-  mask-image: linear-gradient(180deg, transparent, #000 80%);
-  opacity: calc(.35 + var(--dim) * .65);
+/* Below the hero the sky keeps going: one gradient for the whole page, from the snow at dusk
+   through blue hour and twilight to midnight at the bottom. Scrolling down is nightfall. */
+.evening {
+  background: linear-gradient(180deg, var(--dusk-end) 0, #1e417f 5%, #1a3270 20%, #1d2862 38%,
+    #211f58 50%, #171a48 66%, #0f1336 82%, var(--night) 100%);
 }
 
 .dusk-sky, .dusk-snow {
@@ -212,13 +191,10 @@
 .kit-sep { color: var(--dim); }
 .kit-key { margin-top: 36px; font-size: 14px; color: var(--dim); }
 
-/* Contact: the last of the night sky, with the first light coming up at the bottom. */
+/* Contact: midnight, with the stars out. */
 .night {
   position: relative; overflow: hidden; margin-top: 24px; margin-bottom: -80px; /* meets the footer */
   padding-block: clamp(96px, 11vw, 140px) clamp(110px, 13vw, 180px);
-  background:
-    radial-gradient(120% 60% at 50% 120%, rgba(255, 138, 92, .22), transparent 60%),
-    linear-gradient(180deg, var(--night), #121a4a 70%, #1b2257);
 }
 .night::before {
   content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .8;
@@ -237,11 +213,6 @@
     radial-gradient(1.4px 1.4px at 83% 70%, #fff 50%, transparent 51%);
   -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 90%);
   mask-image: linear-gradient(180deg, #000 55%, transparent 90%);
-}
-.night::after {
-  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(254, 224, 126, .7) 30%, rgba(255, 138, 92, .7) 70%, transparent);
-  box-shadow: 0 0 24px 3px rgba(255, 170, 110, .35);
 }
 .night .wrap { position: relative; }
 .night h2 {

@@ -1,4 +1,3 @@
-import { useEffect, useRef } from "react";
 import { Link } from "react-router";
 import { profile, links } from "../data/profile.js";
 import { useClock } from "./hooks.js";
@@ -9,34 +8,13 @@ import { Arrow } from "./Icon.jsx";
 // The horizon sits at the same height in both (45.3% down), so it runs straight across.
 export default function DuskHero() {
   const { time } = useClock(profile.timeZone);
-  const wrap = useRef(null);
-
-  // Night falls as you scroll: --dim goes from 0 at the top to 1 once the hero has scrolled away.
-  useEffect(() => {
-    let raf = 0;
-    const on = () => {
-      cancelAnimationFrame(raf);
-      raf = requestAnimationFrame(() => {
-        const el = wrap.current;
-        if (!el) return;
-        const p = Math.min(1, Math.max(0, window.scrollY / (el.offsetHeight * 0.8)));
-        el.style.setProperty("--dim", p.toFixed(3));
-      });
-    };
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => { cancelAnimationFrame(raf); window.removeEventListener("scroll", on); };
-  }, []);
 
   return (
-    <div className="dusk-wrap" ref={wrap}>
     <section className="dusk" aria-label="Introduction">
       <div className="dusk-line" aria-hidden="true" />
       <figure className="dusk-photo">
         <img src="/dusk.jpg" alt={`${profile.fullName} on a frozen lake at sunset`} width="720" height="1280" />
       </figure>
-
-      <div className="dusk-dim" aria-hidden="true" />
 
       <div className="dusk-sky">
         <p className="dusk-meta">
@@ -59,7 +37,5 @@ export default function DuskHero() {
         <p className="dusk-status">{profile.status}</p>
       </div>
     </section>
-    <div className="nightfall" aria-hidden="true" />
-    </div>
   );
 }

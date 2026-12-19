@@ -27,7 +27,7 @@ export default function App() {
   return (
     <>
       <Nav onMenu={() => setMenu(true)} />
-      <main className="page" key={pathname}>
+      <main className={`page${pathname === "/" ? "" : " sky grain"}`} key={pathname}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
