@@ -31,7 +31,7 @@ export default function Stack() {
             <ul className="tiles">
               {core.map((s) => (
                 <li key={s.name} className="tile">
-                  <Icon icon={s.icon} size={30} />
+                  <Icon icon={s.icon} label={s.name} size={30} />
                   <b>{s.name}</b>
                   <span>{s.where}</span>
                 </li>
@@ -46,7 +46,7 @@ export default function Stack() {
             <ul className="rows">
               {solid.map((s) => (
                 <li key={s.name}>
-                  <Icon icon={s.icon} size={20} />
+                  <Icon icon={s.icon} label={s.name} size={20} />
                   <b>{s.name}</b>
                   <span>{s.where}</span>
                   <small>{s.group}</small>

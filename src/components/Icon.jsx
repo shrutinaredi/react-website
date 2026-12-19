@@ -1,7 +1,15 @@
 // Tech logo from simple-icons. Colours itself in its brand colour on hover,
 // unless that colour is too dark to read on a dark background.
-export default function Icon({ icon, size = 22 }) {
-  if (!icon) return null;
+export default function Icon({ icon, size = 22, label = "" }) {
+  // No logo available: draw a small monogram so rows and tiles stay aligned.
+  if (!icon) {
+    return (
+      <svg className="ico mono-ico" viewBox="0 0 24 24" width={size} height={size} aria-hidden="true">
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6" />
+        <text x="12" y="16.2" textAnchor="middle">{label.replace(/[^A-Za-z]/g, "").slice(0, 2)}</text>
+      </svg>
+    );
+  }
   const hex = icon.hex;
   const lum = (parseInt(hex.slice(0, 2), 16) * 299 + parseInt(hex.slice(2, 4), 16) * 587 + parseInt(hex.slice(4, 6), 16) * 114) / 1000;
   const brand = lum < 60 ? "var(--ink)" : `#${hex}`;

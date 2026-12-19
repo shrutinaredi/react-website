@@ -88,7 +88,7 @@ export default function Home() {
             {[0, 1].map((dup) => (
               <ul key={dup} aria-hidden={dup === 1}>
                 {core.map((s) => (
-                  <li key={s.name}><Icon icon={s.icon} size={20} />{s.name}</li>
+                  <li key={s.name}><Icon icon={s.icon} label={s.name} size={20} />{s.name}</li>
                 ))}
               </ul>
             ))}

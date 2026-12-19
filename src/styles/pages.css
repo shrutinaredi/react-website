@@ -87,6 +87,10 @@
 @keyframes slide { to { transform: translateX(-50%); } }
 .ico { fill: var(--faint); transition: fill .25s; flex: none; }
 li:hover > .ico, .tile:hover .ico { fill: var(--brand); }
+.mono-ico rect { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.mono-ico text { font: 700 9px var(--sans); fill: currentColor; stroke: none; }
+.mono-ico { color: var(--faint); fill: none; }
+li:hover > .mono-ico, .tile:hover .mono-ico { color: var(--accent); fill: none; }
 
 .hello {
   position: relative; overflow: hidden; border-radius: 28px; padding: clamp(36px, 6vw, 72px);
