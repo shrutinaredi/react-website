@@ -26,6 +26,39 @@
   box-shadow: 0 0 18px 2px rgba(255, 214, 120, .55);
 }
 
+/* the snow darkens toward the bottom edge, handing over to .nightfall */
+.dusk::after {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 22%;
+  background: linear-gradient(180deg, rgba(43, 79, 134, 0), var(--dusk-end));
+}
+.dusk-wrap { --dim: 0; --dusk-end: #2b4f86; position: relative; }
+.dusk-dim { position: absolute; z-index: 0; inset: 0; background: var(--night); opacity: calc(var(--dim) * .7); pointer-events: none; }
+
+/* Below the hero the sky keeps going down into night, and stars come out as it darkens. */
+.nightfall {
+  position: relative; height: clamp(120px, 18vw, 240px);
+  background: linear-gradient(180deg, var(--dusk-end), #1b2c62 45%, var(--night));
+}
+.nightfall::after { content: ""; position: absolute; inset: 0; background: var(--night); opacity: calc(var(--dim) * .7); }
+.nightfall::before {
+  content: ""; position: absolute; z-index: 1; inset: 0;
+  background:
+    radial-gradient(1.92px 1.92px at 8% 70%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 19% 38%, #fff 50%, transparent 51%),
+    radial-gradient(2.24px 2.24px at 33% 82%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 47% 55%, #fff 50%, transparent 51%),
+    radial-gradient(1.92px 1.92px at 61% 88%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 72% 46%, #fff 50%, transparent 51%),
+    radial-gradient(2.56px 2.56px at 86% 76%, var(--glow) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 94% 30%, #fff 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 26% 64%, #fff 50%, transparent 51%),
+    radial-gradient(2px 2px at 54% 74%, var(--ice) 50%, transparent 51%),
+    radial-gradient(1.6px 1.6px at 79% 92%, #fff 50%, transparent 51%);
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 80%);
+  mask-image: linear-gradient(180deg, transparent, #000 80%);
+  opacity: calc(.35 + var(--dim) * .65);
+}
+
 .dusk-sky, .dusk-snow {
   position: absolute; left: 0; right: calc(var(--pw) * .55);
   padding-left: max(20px, 4vw); padding-right: 24px;
@@ -57,7 +90,7 @@
   .dusk-photo { position: relative; z-index: 0; width: 100%; aspect-ratio: 9 / 13; }
   .dusk-photo img { object-position: top; -webkit-mask-image: none; mask-image: none; }
   .dusk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 60, 130, .45), transparent 32%, transparent 70%, #3e6fa8 100%); }
-  .dusk-line { display: none; }
+  .dusk-line, .dusk::after { display: none; }
   .dusk-sky { position: absolute; z-index: 1; top: calc(var(--nav-h) + 16px); right: 0; max-width: none; }
-  .dusk-snow { position: relative; right: auto; top: auto; max-width: none; padding-block: 8px 40px; background: #3e6fa8; }
+  .dusk-snow { position: relative; right: auto; top: auto; max-width: none; padding-block: 8px 40px; background: linear-gradient(180deg, #3e6fa8, var(--dusk-end)); }
 }
