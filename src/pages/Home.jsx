@@ -33,13 +33,13 @@ export default function Home() {
       </section>
 
       <section className="wrap block">
-        <SecHead title="Selected work" to="/projects" cta="All projects" />
+        <SecHead title="Selected work" to="/projects" cta={`All ${projects.length} projects`} />
         <div className="selected">
           <ol className="work-list">
             {work.map((p, i) => (
               <li key={p.id}>
                 <Link
-                  to="/projects"
+                  to={`/projects/${p.id}`}
                   className={i === active ? "on" : undefined}
                   onMouseEnter={() => setActive(i)}
                   onFocus={() => setActive(i)}
@@ -51,10 +51,11 @@ export default function Home() {
               </li>
             ))}
           </ol>
-          <aside className="work-peek play" aria-hidden="true">
-            <div className="work-art" key={work[active].id}><ProjectArt kind={work[active].art} /></div>
+          <aside className="work-peek play">
+            <div className="work-art" key={work[active].id} aria-hidden="true"><ProjectArt kind={work[active].art} /></div>
             <p>{work[active].summary}</p>
             {work[active].metric && <p className="work-peek-m"><b>{work[active].metric}</b> {work[active].metricLabel}</p>}
+            <Link className="more" to={`/projects/${work[active].id}`} tabIndex={-1}>Read the case study <Arrow dir="e" /></Link>
           </aside>
         </div>
       </section>

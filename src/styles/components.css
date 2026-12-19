@@ -76,6 +76,9 @@ a:hover > .arw.ne, .btn:hover .arw.ne { transform: translate(2px, -2px); }
 .card-body { display: flex; flex-direction: column; gap: 8px; padding: 20px 22px 22px; flex: 1; }
 .kind { font-size: 13.5px; color: var(--muted); }
 .card h3 { display: flex; align-items: center; gap: 6px; font: 400 23px/1.2 var(--display); font-variation-settings: "SOFT" 80, "opsz" 48; letter-spacing: -0.015em; }
+.card h3 .arw { width: 16px; height: 16px; flex: none; color: var(--berry); opacity: 0; transform: translateX(-4px); transition: opacity .25s, transform .3s var(--ease); }
+.card:hover h3 .arw, .card:focus-visible h3 .arw { opacity: 1; transform: none; }
+.work-peek .more { margin: 6px 8px 0; }
 .sum { color: var(--mist); }
 .metric { font-size: 14px; color: var(--muted); display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
 .metric b { font: 350 30px/1 var(--display); font-variation-settings: "SOFT" 100; color: var(--glow); }
