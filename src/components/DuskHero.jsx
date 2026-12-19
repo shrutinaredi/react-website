@@ -1,7 +1,5 @@
-import { Link } from "react-router";
-import { profile, links } from "../data/profile.js";
+import { profile, facts } from "../data/profile.js";
 import { useClock } from "./hooks.js";
-import { Arrow } from "./Icon.jsx";
 
 // The home page opens on the evening the portrait was taken: the page's sky is
 // painted from colours sampled along the photo's edge, and the photo fades into it.
@@ -30,11 +28,11 @@ export default function DuskHero() {
         <p className="dusk-lede">
           I build software that holds up: risk systems for 200+ banks, GPU query engines, and AI agents that find real revenue.
         </p>
-        <div className="dusk-cta">
-          <Link className="btn glow" to="/projects">See my work <Arrow dir="e" /></Link>
-          {links.email && <a className="btn line" href={`mailto:${links.email}`}>Email me</a>}
-        </div>
-        <p className="dusk-status">{profile.status}</p>
+        <dl className="dusk-facts">
+          {facts.map((f) => (
+            <div key={f.k}><dt>{f.k}</dt><dd>{f.v}</dd></div>
+          ))}
+        </dl>
       </div>
     </section>
   );

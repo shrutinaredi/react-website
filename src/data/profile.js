@@ -10,6 +10,13 @@ export const profile = {
 };
 
 // Leave any value as "" to hide it everywhere.
+// The 3 facts under the intro on Home.
+export const facts = [
+  { k: "Open to", v: "Full-time SWE roles, 2027" },
+  { k: "Now", v: "AI SWE intern, Outmarket AI" },
+  { k: "Studying", v: "MS CS, UW–Madison, May 2027" },
+];
+
 export const links = {
   email: "sagarwal235@wisc.edu",
   github: "https://github.com/shrutinaredi",

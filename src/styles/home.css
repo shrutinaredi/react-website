@@ -44,7 +44,7 @@
   max-width: calc(1120px * .72);
 }
 .dusk-sky { top: calc(var(--nav-h) + clamp(24px, 6%, 72px)); }
-.dusk-snow { top: calc(var(--hz) + clamp(28px, 4.5%, 52px)); }
+.dusk-snow { top: calc(var(--hz) + clamp(28px, 4.5%, 52px)); right: calc(var(--pw) + 24px); max-width: 880px; }
 
 .dusk-meta { font-size: 15px; color: rgba(255, 255, 255, .82); letter-spacing: .01em; }
 .dusk-name {
@@ -56,8 +56,16 @@
 }
 .dusk-name span { display: inline-block; }
 .dusk-lede { max-width: 34ch; font-size: clamp(18px, 1.55vw, 21px); line-height: 1.5; color: #fff; }
-.dusk-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 26px; }
-.dusk-status { margin-top: 22px; font-size: 14.5px; color: rgba(255, 255, 255, .78); }
+/* 3 facts a recruiter looks for first. It stops short of the photo, so it never sits on it. */
+.dusk-facts {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 32px;
+  border-block: 1px solid rgba(255, 255, 255, .35);
+}
+.dusk-facts div { padding: 16px 18px; }
+.dusk-facts div:first-child { padding-left: 0; }
+.dusk-facts div + div { border-left: 1px solid rgba(255, 255, 255, .25); }
+.dusk-facts dt { font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--horizon); }
+.dusk-facts dd { margin: 6px 0 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: #fff; }
 
 .btn.glow { background: var(--glow); color: var(--night); border-color: var(--glow); box-shadow: 0 10px 30px -12px rgba(255, 220, 140, .8); }
 .btn.line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); box-shadow: none; }
@@ -70,6 +78,9 @@
   .dusk-photo img { object-position: top; -webkit-mask-image: none; mask-image: none; }
   .dusk-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20, 60, 130, .45), transparent 32%, transparent 70%, #3e6fa8 100%); }
   .dusk-line, .dusk::after { display: none; }
+  .dusk-facts { grid-template-columns: minmax(0, 1fr); border-bottom: 0; }
+  .dusk-facts div, .dusk-facts div:first-child { padding: 14px 0; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+  .dusk-facts div + div { border-left: 0; }
   .dusk-sky { position: absolute; z-index: 1; top: calc(var(--nav-h) + 16px); right: 0; max-width: none; }
   .dusk-snow { position: relative; right: auto; top: auto; max-width: none; padding-block: 8px 40px; background: linear-gradient(180deg, #3e6fa8, var(--dusk-end)); }
 }
