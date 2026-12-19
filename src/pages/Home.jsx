@@ -94,22 +94,15 @@ export default function Home() {
       </section>
 
       <section className="night">
-        <div className="wrap night-grid">
-          <div>
-            <h2>Building something<br /> that has to <em>hold up</em>?</h2>
-            <p>I’m looking for full-time software engineering roles from 2027. My inbox is open.</p>
-            <div className="night-cta">
-              {links.email && <a className="btn glow" href={`mailto:${links.email}`}>{links.email}</a>}
-              {links.linkedin && <a className="btn line" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>}
-              {links.github && <a className="btn line" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}
-              {links.resume && <a className="btn line" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Arrow /></a>}
-            </div>
+        <div className="wrap">
+          <h2>Building something<br /> that has to <em>hold up</em>?</h2>
+          <p>I’m looking for full-time software engineering roles from 2027. My inbox is open.</p>
+          <div className="night-cta">
+            {links.email && <a className="btn glow" href={`mailto:${links.email}`}>{links.email}</a>}
+            {links.linkedin && <a className="btn line" href={links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn <Arrow /></a>}
+            {links.github && <a className="btn line" href={links.github} target="_blank" rel="noopener noreferrer">GitHub <Arrow /></a>}
+            {links.resume && <a className="btn line" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <Arrow /></a>}
           </div>
-          <Link className="off-clock" to="/about">
-            <small>Off the clock</small>
-            <b>Poems, teaching, and Madison winters.</b>
-            <span>About me <Arrow dir="e" /></span>
-          </Link>
         </div>
       </section>
       </div>

@@ -214,18 +214,6 @@
 .night p { margin-top: 22px; max-width: 46ch; font-size: clamp(17px, 1.5vw, 19px); color: var(--mist); }
 .night-cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 34px; }
 .night-cta .btn.glow { overflow-wrap: anywhere; }
-.night-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 320px); gap: 40px clamp(32px, 6vw, 80px); align-items: end; }
-.off-clock {
-  display: grid; gap: 10px; padding: 26px 28px; border-radius: 18px;
-  background: color-mix(in srgb, var(--berry) 7%, var(--night));
-  border: 1px solid color-mix(in srgb, var(--berry) 45%, transparent);
-  transition: border-color .25s, background .25s, transform .35s var(--ease);
-}
-.off-clock:hover { border-color: var(--berry); background: color-mix(in srgb, var(--berry) 12%, var(--night)); transform: translateY(-2px); }
-.off-clock small { font-size: 12.5px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--berry); }
-.off-clock b { font: 400 23px/1.3 var(--display); font-variation-settings: "SOFT" 80; color: var(--text); }
-.off-clock span { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; color: var(--berry); }
-@media (max-width: 860px) { .night-grid { grid-template-columns: minmax(0, 1fr); } }
 
 @media (max-width: 860px) {
   .road a { grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; }
