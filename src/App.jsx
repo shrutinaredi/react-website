@@ -5,6 +5,7 @@ import Footer from "./components/Footer.jsx";
 import CommandMenu from "./components/CommandMenu.jsx";
 import Home from "./pages/Home.jsx";
 import Projects from "./pages/Projects.jsx";
+import Project from "./pages/Project.jsx";
 import Experience from "./pages/Experience.jsx";
 import Stack from "./pages/Stack.jsx";
 import NotFound from "./pages/NotFound.jsx";
@@ -31,6 +32,7 @@ export default function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/projects" element={<Projects />} />
+          <Route path="/projects/:id" element={<Project />} />
           <Route path="/experience" element={<Experience />} />
           <Route path="/stack" element={<Stack />} />
           <Route path="*" element={<NotFound />} />

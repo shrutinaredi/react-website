@@ -22,6 +22,6 @@ export default function Icon({ icon, size = 22, label = "" }) {
 
 export const Arrow = ({ dir = "ne" }) => (
   <svg className={`arw ${dir}`} viewBox="0 0 16 16" aria-hidden="true">
-    {dir === "ne" ? <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
+    {dir === "ne" ? <path d="M4.5 11.5 11.5 4.5M6 4.5h5.5V10" /> : dir === "w" ? <path d="M13 8H3M7 4 3 8l4 4" /> : <path d="M3 8h10M9 4l4 4-4 4" />}
   </svg>
 );
