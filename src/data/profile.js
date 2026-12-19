@@ -6,10 +6,8 @@ export const profile = {
   city: "Madison, WI",
   timeZone: "America/Chicago",
   photo: "/photo.jpg",
-  status: "Open to full-time SWE roles · 2027",
 };
 
-// Leave any value as "" to hide it everywhere.
 // The 3 facts under the intro on Home.
 export const facts = [
   { k: "Open to", v: "Full-time SWE roles, 2027" },
@@ -17,6 +15,7 @@ export const facts = [
   { k: "Studying", v: "MS CS, UW–Madison, May 2027" },
 ];
 
+// Leave any value as "" to hide it everywhere.
 export const links = {
   email: "sagarwal235@wisc.edu",
   github: "https://github.com/shrutinaredi",
@@ -24,8 +23,7 @@ export const links = {
   resume: "", // set to "/resume.pdf" once the file is in /public
 };
 
-// The TL;DR, set as a short stanza on Home. Wrap a phrase in *asterisks* to light it up.
-// One line per thought. *Starred* figures are picked out in berry.
+// The TL;DR, set as a short stanza on Home. One line per thought. *Starred* figures are picked out in berry.
 export const tldr = [
   "Building an AI revenue engine at Outmarket AI. It has surfaced *$4M+* a year for client brokerages.",
   "Before that, 3 years at Mastercard on risk systems for 200+ banks, where I took test coverage from *70% to 95%*.",
