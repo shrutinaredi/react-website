@@ -17,7 +17,7 @@ export const links = {
   email: "sagarwal235@wisc.edu",
   github: "https://github.com/shrutinaredi",
   linkedin: "https://www.linkedin.com/in/sna6/",
-  resume: "", // set to "/resume.pdf" once the file is in /public
+  resume: "/Shruti_Agarwal_Resume.pdf", // a copy without the phone number
 };
 
 // The TL;DR, set as a short stanza on Home. One line per thought. *Starred* figures are picked out in berry.
