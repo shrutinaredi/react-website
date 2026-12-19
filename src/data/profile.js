@@ -25,16 +25,11 @@ export const links = {
 };
 
 // The TL;DR, set as a short stanza on Home. Wrap a phrase in *asterisks* to light it up.
+// One line per thought. *Starred* figures are picked out in berry.
 export const tldr = [
-  { k: "Now", v: "Building an AI revenue engine at *Outmarket AI*." },
-  { k: "Before", v: "3 years at *Mastercard*, on risk systems for 200+ banks." },
-  { k: "Studying", v: "MS in Computer Science at *UW–Madison*, graduating May 2027." },
-  { k: "Drawn to", v: "I keep coming back to *agents*, data infrastructure and GPU databases." },
-  { k: "Also", v: "I like teaching: I’ve mentored 8 interns and TA’d React in *CS571*." },
-]
-
-export const numbers = [
-  { n: "$4M+", l: "Annual revenue surfaced for client brokerages at Outmarket AI" },
-  { n: "10×", l: "GPU analytics over CPU databases, with NVIDIA on Sirius" },
-  { n: "70 → 95%", l: "Java test coverage after the quality push I led at Mastercard" },
+  "Building an AI revenue engine at Outmarket AI. It has surfaced *$4M+* a year for client brokerages.",
+  "Before that, 3 years at Mastercard on risk systems for 200+ banks, where I took test coverage from *70% to 95%*.",
+  "Now an MS in Computer Science at UW–Madison, graduating May 2027.",
+  "With NVIDIA, I added GPU joins to Sirius, an engine that runs analytics *10×* faster than CPU databases.",
+  "I like teaching: I’ve mentored 8 interns and TA’d React in CS571.",
 ];

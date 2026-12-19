@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { links, tldr, numbers } from "../data/profile.js";
+import { links, tldr } from "../data/profile.js";
 import { projects } from "../data/projects.js";
 import { experience } from "../data/experience.js";
 import { stack, groups } from "../data/stack.js";
@@ -9,8 +9,8 @@ import ProjectArt from "../components/ProjectArt.jsx";
 import { Arrow } from "../components/Icon.jsx";
 import { SecHead } from "./shared.jsx";
 
-// "a *b* c" → a <em>b</em> c
-const lit = (s) => s.split("*").map((part, i) => (i % 2 ? <em key={i}>{part}</em> : part));
+// "a *b* c" → a <b>b</b> c
+const lit = (s) => s.split("*").map((part, i) => (i % 2 ? <b key={i}>{part}</b> : part));
 
 export default function Home() {
   const [active, setActive] = useState(0);
@@ -24,21 +24,12 @@ export default function Home() {
       <div className="evening grain">
 
       <section className="wrap stanza" aria-labelledby="tldr">
-        <h2 id="tldr" className="stanza-label">TL;DR</h2>
+        <h2 id="tldr" className="stanza-label">In short</h2>
         <ol className="stanza-lines">
-          {tldr.map((r, i) => (
-            <li key={r.k} style={{ "--i": i }}>
-              <span className="stanza-k">{r.k}</span>
-              <span className="stanza-v">{lit(r.v)}</span>
-            </li>
+          {tldr.map((line, i) => (
+            <li key={i} className="stanza-v">{lit(line)}</li>
           ))}
         </ol>
-      </section>
-
-      <section className="wrap figures" aria-label="In numbers">
-        {numbers.map((n) => (
-          <div key={n.n}><b>{n.n}</b><span>{n.l}</span></div>
-        ))}
       </section>
 
       <section className="wrap block">
