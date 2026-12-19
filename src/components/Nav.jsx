@@ -44,7 +44,6 @@ export default function Nav({ onMenu }) {
     <header className={`nav${scrolled ? " scrolled" : ""}${pathname === "/" ? " over" : ""}`}>
       <Link to="/" className="brand" aria-label={`${profile.fullName}, home`}>
         <img className="brand-mark" src="/favicon.svg" alt="" width="30" height="30" />
-        <span className="brand-name">{profile.fullName}</span>
       </Link>
 
       <nav className="links" ref={track} onMouseLeave={() => setHover(null)} aria-label="Main">
