@@ -19,7 +19,7 @@ export default function DuskHero() {
 
       <div className="dusk-snow">
         <p className="dusk-lede">
-          I build software that holds up: risk systems for 200+ banks, GPU query engines, and AI agents that find real revenue.
+          Software engineer who ships AI to production. 3 years building risk and compliance systems at Mastercard, now building LLM agents at Outmarket AI.
         </p>
         <dl className="dusk-facts">
           {facts.map((f) => (
