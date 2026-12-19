@@ -1,10 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NavLink, Link, useLocation } from "react-router";
-import { profile } from "../data/profile.js";
+import { profile, links } from "../data/profile.js";
 
 export const pages = [
   { to: "/", label: "Home" },
-  { to: "/projects", label: "Projects" },
+  { to: "/projects", label: "Work" },
   { to: "/experience", label: "Experience" },
   { to: "/stack", label: "Stack" },
 ];
@@ -55,9 +55,12 @@ export default function Nav({ onMenu }) {
         {mark && <span className="links-mark" style={{ transform: `translateX(${mark.x}px)`, width: mark.w }} aria-hidden="true" />}
       </nav>
 
-      <button type="button" className="kbd-btn" onClick={onMenu} aria-label="Open command menu">
-        <span>Jump to</span><kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
-      </button>
+      <div className="nav-end">
+        <button type="button" className="kbd-btn" onClick={onMenu} aria-label="Open command menu">
+          {!links.resume && <span>Jump to</span>}<kbd>{isMac ? "⌘" : "Ctrl"} K</kbd>
+        </button>
+        {links.resume && <a className="resume-btn" href={links.resume} target="_blank" rel="noopener noreferrer">Résumé <span aria-hidden="true">↓</span></a>}
+      </div>
     </header>
   );
 }
