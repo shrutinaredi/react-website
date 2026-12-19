@@ -20,11 +20,10 @@ export const links = {
   resume: "https://drive.google.com/file/d/1TYf2pzB0OBACBMSOijbktICEJDkCYJOx/view", // hosted on Drive, not in this repo
 };
 
-// The TL;DR, set as a short stanza on Home. One line per thought. *Starred* figures are picked out in berry.
+// Highlights on Home: one result per line, written to be read in one breath. *Starred* figures are picked out in berry.
 export const tldr = [
-  "Building an AI revenue engine at Outmarket AI. It has surfaced *$4M+* a year for client brokerages.",
-  "Before that, 3 years at Mastercard on risk systems for 200+ banks, where I took test coverage from *70% to 95%*.",
-  "Now an MS in Computer Science at UW–Madison, graduating May 2027.",
-  "With NVIDIA, I added GPU joins to Sirius, an engine that runs analytics *10×* faster than CPU databases.",
-  "I like teaching: I’ve mentored 8 interns and TA’d React in CS571.",
+  "Designed and built Outmarket AI’s revenue engine end to end. It has found *$4M+* a year for client brokerages.",
+  "At Mastercard, automated compliance reporting for *200+ banks* and took test coverage from *70% to 95%*.",
+  "Wrote the evaluation of 3 AI coding tools (Claude, Copilot, Amazon Q) behind Mastercard’s global rollout.",
+  "With NVIDIA, wrote CUDA joins for Sirius, a GPU SQL engine *10×* faster than CPU databases.",
 ];

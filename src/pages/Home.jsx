@@ -24,7 +24,7 @@ export default function Home() {
       <div className="evening grain">
 
       <section className="wrap stanza" aria-labelledby="tldr">
-        <h2 id="tldr" className="stanza-label">In short</h2>
+        <h2 id="tldr" className="stanza-label">Highlights</h2>
         <ol className="stanza-lines">
           {tldr.map((line, i) => (
             <li key={i} className="stanza-v">{lit(line)}</li>
