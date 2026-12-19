@@ -7,6 +7,7 @@ export const pages = [
   { to: "/projects", label: "Work" },
   { to: "/experience", label: "Experience" },
   { to: "/stack", label: "Stack" },
+  { to: "/about", label: "About" },
 ];
 
 export default function Nav({ onMenu }) {
