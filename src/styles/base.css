@@ -33,7 +33,6 @@
   --accent: var(--ice);
   --on-accent: var(--night);
   --warm: var(--ember);
-  --live: #6fe0a5;
   --soft: rgba(169, 196, 255, .12);
 
   --sans: "Familjen Grotesk Variable", "Familjen Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

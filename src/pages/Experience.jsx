@@ -39,7 +39,7 @@ export default function Experience() {
               </div>
               <span className="tl-dot" aria-hidden="true" />
               <div className="tl-body">
-                <h3>{x.org}{x.now && <span className="now-tag">Now</span>}</h3>
+                <h3>{x.org}{x.now && <span className="now-tag">now</span>}</h3>
                 <p className="tl-role">{x.role}</p>
                 <p className="tl-sum">{x.summary}</p>
                 {x.points.length > 0 && <ul className="points">{x.points.map((p) => <li key={p}>{p}</li>)}</ul>}
