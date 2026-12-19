@@ -8,7 +8,7 @@ export default function Projects() {
       <PageHead
         title="Things I've"
         accent="built"
-        lede="Mostly systems I wanted to understand from the inside: storage that survives failures, consensus, GPU query execution and agents. Hover a card to see it run."
+        lede="From LLM agents that check their own reasoning to GPU joins and storage that survives failing nodes. Hover a card to see it run."
       />
       <section className="wrap grid2">
         {projects.map((p, i) => <ProjectCard key={p.id} p={p} full style={{ "--i": i + 1 }} />)}

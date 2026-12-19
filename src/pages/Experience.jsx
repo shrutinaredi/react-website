@@ -27,7 +27,7 @@ export default function Experience() {
       <PageHead
         title="Where I've"
         accent="been"
-        lede="Three years shipping backend at scale, a return to school for systems, and now data and AI infrastructure at a startup."
+        lede="Three years building risk software at Mastercard, back to school at UW–Madison, and now an AI revenue engine at Outmarket AI."
       />
       <section className="wrap">
         <ol className="tl" ref={line}>
