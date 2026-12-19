@@ -46,9 +46,7 @@
 .dusk-sky { top: calc(var(--nav-h) + clamp(24px, 6%, 72px)); }
 .dusk-snow { top: calc(var(--hz) + clamp(28px, 4.5%, 52px)); right: calc(var(--pw) + 24px); max-width: 880px; }
 
-.dusk-meta { font-size: 15px; color: rgba(255, 255, 255, .82); letter-spacing: .01em; }
 .dusk-name {
-  margin-top: 14px;
   font: 420 clamp(60px, 9.2vw, 136px)/.9 var(--display);
   font-variation-settings: "SOFT" 100, "WONK" 0;
   letter-spacing: -0.035em;

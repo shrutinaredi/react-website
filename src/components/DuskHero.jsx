@@ -1,12 +1,9 @@
 import { profile, facts } from "../data/profile.js";
-import { useClock } from "./hooks.js";
 
 // The home page opens on the evening the portrait was taken: the page's sky is
 // painted from colours sampled along the photo's edge, and the photo fades into it.
 // The horizon sits at the same height in both (45.3% down), so it runs straight across.
 export default function DuskHero() {
-  const { time } = useClock(profile.timeZone);
-
   return (
     <section className="dusk" aria-label="Introduction">
       <div className="dusk-line" aria-hidden="true" />
@@ -15,10 +12,6 @@ export default function DuskHero() {
       </figure>
 
       <div className="dusk-sky">
-        <p className="dusk-meta">
-          {profile.role} <span aria-hidden="true">·</span> {profile.city} <span aria-hidden="true">·</span>{" "}
-          <span className="tnum">{time}</span>
-        </p>
         <h1 className="dusk-name">
           <span>Shruti</span> <span>Agarwal</span>
         </h1>

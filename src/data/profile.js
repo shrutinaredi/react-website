@@ -2,9 +2,6 @@
 export const profile = {
   name: "Shruti",
   fullName: "Shruti Agarwal",
-  role: "Software engineer",
-  city: "Madison, WI",
-  timeZone: "America/Chicago",
   photo: "/photo.jpg",
 };
 
