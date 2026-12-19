@@ -25,8 +25,8 @@ export default function Home() {
           </h1>
           <p className="intro rise" style={{ "--i": 2 }}>
             I'm a software engineer finishing my MS in Computer Science at <Org id="uw" />. Before that I spent
-            three years on fraud and risk backend at <Org id="mastercard" />, and right now I'm building data and
-            AI infrastructure at <Org id="outmarket" />.
+            three years building risk software for 200+ partner banks at <Org id="mastercard" />, and right now I'm
+            building an AI revenue engine with LLM agents at <Org id="outmarket" />.
           </p>
           <div className="cta rise" style={{ "--i": 3 }}>
             <Link className="btn primary" to="/projects">See what I've built <Arrow dir="e" /></Link>

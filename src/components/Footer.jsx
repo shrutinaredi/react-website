@@ -6,7 +6,7 @@ export default function Footer({ onMenu }) {
   return (
     <footer className="foot">
       <div className="wrap foot-in">
-        <p>© {new Date().getFullYear()} {profile.name}. Designed and built by hand.</p>
+        <p>© {new Date().getFullYear()} {profile.fullName}. Designed and built by hand.</p>
         <ul>{out.map(([l, h]) => <li key={l}><a href={h} {...ext(h)}>{l}</a></li>)}</ul>
         <button type="button" className="foot-k" onClick={onMenu}>Press <kbd>⌘</kbd><kbd>K</kbd> to jump anywhere</button>
       </div>
