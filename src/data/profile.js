@@ -23,7 +23,7 @@ export const links = {
 // Highlights on Home: one result per line, written to be read in one breath. *Starred* figures are picked out in berry.
 export const tldr = [
   "Designed and built Outmarket AI’s revenue engine end to end. It has found *$4M+* a year for client brokerages.",
-  "At Mastercard, automated compliance reporting for *200+ banks* and took test coverage from *70% to 95%*.",
+  "At Mastercard, led the push that took test coverage from *70% to 95%*, and built CI/CD pipelines that made deploys *25%* more efficient.",
   "Wrote the evaluation of 3 AI coding tools (Claude, Copilot, Amazon Q) behind Mastercard’s global rollout.",
   "With NVIDIA, wrote CUDA joins for Sirius, a GPU SQL engine *10×* faster than CPU databases.",
 ];
