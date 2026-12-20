@@ -19,7 +19,7 @@ export default function DuskHero() {
 
       <div className="dusk-snow">
         <p className="dusk-lede">
-          I build agentic software end to end: the LLM agents, the data pipelines that feed them, and the product people use. Before that, 3 years at Mastercard building risk systems that had to hold up.
+          I build agentic software end to end: the LLM agents, the data pipelines that feed them, and the product people use. Before that, I spent 3 years at Mastercard building the core of its risk management system, which powered compliance reporting for 200+ banks.
         </p>
         <dl className="dusk-facts">
           {facts.map((f) => (
