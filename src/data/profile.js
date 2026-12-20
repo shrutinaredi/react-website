@@ -7,7 +7,7 @@ export const profile = {
 
 // The 3 facts under the intro on Home.
 export const facts = [
-  { k: "Open to", v: "Full-time SWE roles, from May 2027" },
+  { k: "Open to", v: "SWE / AI / ML roles" },
   { k: "Experience", v: "3 years full-time, 3 internships" },
   { k: "Education", v: "MS CS, UW–Madison, 4.0 GPA" },
 ];
